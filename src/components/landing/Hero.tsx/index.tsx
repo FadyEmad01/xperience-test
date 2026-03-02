@@ -483,6 +483,7 @@ import {
     HERO_VISUAL_DELAY
 } from "@/components/context/ui-intro-provider";
 import { Spinner } from "@/components/ui/spinner";
+import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
 
 // --- Types ---
 
@@ -1072,22 +1073,15 @@ function VideoSkeletonMinimalSpinner() {
         <div className="w-full h-full flex items-center justify-center">
             <Spinner />
         </div>
-
     );
 }
 
 function HeroVisual() {
     const { hasLoaded, shouldAnimate: introShouldAnimate } = useIntro();
     const [visualAnimationStarted, setVisualAnimationStarted] = useState(false);
-    const [isIframeLoaded, setIsIframeLoaded] = useState(false);
-    // Force remount if stuck:
-    const [key, setKey] = useState(0);
-    const handleError = () => {
-        setKey(prev => prev + 1);
-    };
 
     const ref = useRef<HTMLDivElement>(null);
-    const isInView = useInView(ref, { once: true, margin: "-30px" });
+    const isInView = useInView(ref, { once: true, margin: "-10px" });
 
     useEffect(() => {
         if (hasLoaded && isInView) {
@@ -1103,38 +1097,7 @@ function HeroVisual() {
 
     const shouldAnimate = visualAnimationStarted && hasLoaded && isInView;
 
-    const handleIframeLoad = () => {
-        // Add a small delay to ensure smooth transition
-        setTimeout(() => {
-            setIsIframeLoaded(true);
-        }, 0);
-    };
-
     return (
-        // <div ref={ref}>
-        //     <motion.div
-        //         variants={visualVariants}
-        //         initial="hidden"
-        //         animate={shouldAnimate ? "visible" : "hidden"}
-        //         className="mask-b-from-55% relative mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20"
-        //     >
-        //         <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background/20 backdrop-blur-3xl relative mx-auto max-w-6xl overflow-hidden rounded-4xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
-        //             <div className="relative aspect-[15/8] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900"
-        //             // style={{
-        //             //     isolation: 'isolate',
-        //             //     contain: 'layout style paint',
-        //             // }}
-        //             >
-        //                 <iframe
-        //                     src="https://youtube.com/embed/Fvl1WWec5nY?si=XbiPYIhpIRBdapcK"
-        //                     className="absolute inset-0 w-full h-full border-0 rounded-2xl"
-        //                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        //                     allowFullScreen
-        //                 />
-        //             </div>
-        //         </div>
-        //     </motion.div>
-        // </div>
         <div ref={ref}>
             <motion.div
                 variants={visualVariants}
@@ -1143,56 +1106,18 @@ function HeroVisual() {
                 className="mask-b-from-55% relative mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20"
             >
                 <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background/20 backdrop-blur-3xl relative mx-auto max-w-6xl overflow-hidden rounded-4xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
-                    <div className="relative aspect-[15/8] w-full overflow-hidden rounded-2xl bg-background">
-                        {/* Skeleton - Shows while loading */}
-                        <AnimatePresence>
-                            {!isIframeLoaded && (
-                                <motion.div
-                                    initial={{ opacity: 1 }}
-                                    exit={{
-                                        opacity: 0,
-                                        scale: 1.02,
-                                        filter: "blur(10px)",
-                                    }}
-                                    transition={{
-                                        duration: 0.5,
-                                        ease: EASE.out
-                                    }}
-                                    className="absolute inset-0 z-10"
-                                >
-                                    {/* <VideoSkeleton /> */}
-                                    {/* Or use the minimal version: */}
-                                    {/* <VideoSkeletonMinimal /> */}
-                                    <VideoSkeletonMinimalSpinner />
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-
-                        {/* Iframe - Hidden until loaded */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: isIframeLoaded ? 1 : 0 }}
-                            transition={{ duration: 0.5, ease: EASE.out }}
-                            className="absolute inset-0"
-                            data-lenis-prevent
-                            style={{
-                                overscrollBehavior: "contain"
-                            }}
-                        >
-                        <iframe
-                            // key={key}
-                            src="https://www.youtube.com/embed/Fvl1WWec5nY"
-                            className="absolute inset-0 w-full h-full border-0 rounded-2xl"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            onLoad={handleIframeLoad}
+                    <div className="relative aspect-[15/8] w-full overflow-hidden rounded-2xl">
+                        <HeroVideoDialog
+                            className="block"
+                            animationStyle="from-center"
+                            videoSrc="https://www.youtube.com/embed/Fvl1WWec5nY?si=XbiPYIhpIRBdapcK"
+                            thumbnailSrc="https://i.ytimg.com/vi/Fvl1WWec5nY/sd2.jpg?sqp=-oaymwEoCIAFEOAD8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYGiBlKF4wDw==&rs=AOn4CLBdClHCaaDFkIikPehFcItw_DEBjw"
+                            thumbnailAlt="Hero Video"
                         />
-                    </motion.div>
+                    </div>
                 </div>
+            </motion.div>
         </div>
-            </motion.div >
-        </div >
     );
 }
 

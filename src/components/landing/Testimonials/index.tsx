@@ -303,7 +303,7 @@ const TESTIMONIAL_CONFIG: TestimonialConfig[] = [
         email: "emily@xperience.com",
         date: "Aug 24th, 2023",
         gradientColor: "rgba(255, 100, 50, 0.15)", // Orangeish
-        layoutClasses: "z-40",
+        layoutClasses: "z-40 mb-0",
     },
 ];
 
@@ -402,9 +402,9 @@ export default function TestimonialsSection() {
     const t = useTranslations("testimonials");
 
     return (
-        <section className="relative w-full bg-black py-32 overflow-hidden">
+        <section className="relative w-full bg-black pt-32 overflow-hidden">
             <Container>
-                <div className="relative z-10  text-center max-w-2xl mx-auto">
+                <div className="relative z-10  text-center max-w-2xl mx-auto mb-8 md:mb-12">
                     {/* Using text-balance for nicer wrapping */}
                     <h2 className="text-4xl md:text-6xl ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] mb-3 text-balance">
                         {/* <span className="effect-font-hero effect-font-gradient effect-font-styling">

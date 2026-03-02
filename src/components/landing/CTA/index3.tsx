@@ -340,7 +340,7 @@ export default function Cta3() {
         <section
             ref={sectionRef}
             id="hero"
-            className="relative min-h-[150vh] w-full flex items-center justify-center overflow-hidden"
+            className="relative md:min-h-[150vh] min-h-[150vh] w-full flex items-center justify-center overflow-hidden mb-8 md:mb-12 mt-0 md:mt-12"
         >
             {/* Subtle radial glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -398,7 +398,8 @@ export default function Cta3() {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.8, delay: 0.5 }}
                 >
-                    Make it Stronger
+                    {/* Make it Stronger */}
+                    Want To Learn more ?
                 </motion.h5>
                 <motion.p
                     className="text-balance text-sm sm:text-[1rem] md:text-lg text-text-secondary mb-8 max-w-md"

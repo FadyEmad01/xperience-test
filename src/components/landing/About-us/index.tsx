@@ -106,9 +106,9 @@ export default function AboutUs() {
 
     return (
         <section ref={sectionRef} className="overflow-hidden relative">
-            <Container className='py-10'>
+            <Container className='pb-10 pt-32'>
                 {/* Header */}
-                <div className="mb-20 space-y-4">
+                <div className="mb-8 md:mb-12 space-y-4">
                     <h2 className="text-4xl md:text-6xl ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] mb-3 text-balance ">
                         <span className='effect-font-hero effect-font-gradient effect-font-styling'>Master modern</span> <br />
                         <span className="text-neutral-500">software engineering.</span>
