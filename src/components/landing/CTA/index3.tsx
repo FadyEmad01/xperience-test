@@ -399,7 +399,7 @@ export default function Cta3() {
                     transition={{ duration: 0.8, delay: 0.5 }}
                 >
                     {/* Make it Stronger */}
-                    Want To Learn more ?
+                    Want To Learn <br /> Moree.. ?!
                 </motion.h5>
                 <motion.p
                     className="text-balance text-sm sm:text-[1rem] md:text-lg text-text-secondary mb-8 max-w-md"
