@@ -7,7 +7,7 @@ export default function Loading() {
       {/* <div className="flex min-h-[60vh] items-center justify-center">
         <DemoLayout />
       </div> */}
-      <div className="w-full h-dvh flex items-center justify-center bg-background relative z-9999999999999"><Spinner /></div>
+      <div className="fixed w-full h-dvh flex items-center justify-center bg-background z-9999999999999"><Spinner /></div>
     </>
   );
 }
