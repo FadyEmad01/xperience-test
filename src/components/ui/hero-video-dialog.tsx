@@ -124,7 +124,7 @@ export function HeroVideoDialog({
       </DialogTrigger>
 
       <DialogContent
-        className="max-w-4xl w-full p-0 bg-transparent border-none shadow-none"
+        className="max-w-4xl w-full p-0 bg-transparent ring-0 border-none shadow-none"
         showCloseButton={false}
       >
         <VisuallyHidden>

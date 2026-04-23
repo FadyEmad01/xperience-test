@@ -217,7 +217,7 @@ export function CourseCard({ course }: CourseCardProps) {
                                                         className="flex items-start gap-2 text-xs text-text-secondary"
                                                     >
                                                         <CheckCircle2 className="w-3.5 h-3.5 text-green-500 mt-0.5 shrink-0" />
-                                                        <span className="leading-relaxed">{item}</span>
+                                                        <span className="leading-relaxed">{item.description}</span>
                                                     </div>
                                                 ))}
                                                 {course.curriculum.length > 4 && (
