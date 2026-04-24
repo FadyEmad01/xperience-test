@@ -1,7 +1,7 @@
 // components/courses/CourseCard.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, BookOpen, Users, Star, CheckCircle2, Award, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -10,15 +10,19 @@ import { HeroVideoDialog } from '@/components/ui/hero-video-dialog';
 import { Course } from '@/types/course';
 import Link from 'next/link';
 import { CourseModal } from './CourseModal';
+import { useTranslations } from 'next-intl';
 
 interface CourseCardProps {
     course: Course;
 }
 
-const levelConfig = {
-    beginner: { label: 'Beginner', color: 'bg-green-500/20 text-green-400' },
-    intermediate: { label: 'Intermediate', color: 'bg-yellow-500/20 text-yellow-400' },
-    advanced: { label: 'Advanced', color: 'bg-red-500/20 text-red-400' },
+const getLevelConfig = (level: string, t: (key: string) => string) => {
+    const configs: Record<string, { label: string; color: string }> = {
+        beginner: { label: t('levels.beginner'), color: 'bg-green-500/20 text-green-400' },
+        intermediate: { label: t('levels.intermediate'), color: 'bg-yellow-500/20 text-yellow-400' },
+        advanced: { label: t('levels.advanced'), color: 'bg-red-500/20 text-red-400' },
+    };
+    return configs[level] || configs.beginner;
 };
 
 const glowVariants = {
@@ -35,18 +39,19 @@ const glowVariants = {
     },
 };
 
-export function CourseCard({ course }: CourseCardProps) {
+export const CourseCard = React.memo(function CourseCard({ course }: CourseCardProps) {
+    const t = useTranslations("courseCard");
     const [isHovered, setIsHovered] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const levelInfo = levelConfig[course.level];
+    const levelInfo = getLevelConfig(course.level, t);
 
-    const handleEnrollClick = (e: React.MouseEvent) => {
+    const handleEnrollClick = useCallback((e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setIsModalOpen(true);
-    };
+    }, []);
 
     return (
         <>
@@ -103,19 +108,6 @@ export function CourseCard({ course }: CourseCardProps) {
                             )}
                         </div>
 
-                        {/* Badges */}
-                        {/* <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                            <span className={cn("px-2.5 py-1 text-xs font-medium rounded-full", levelInfo.color)}>
-                                {levelInfo.label}
-                            </span>
-                            {course.hasInternship && (
-                                <span className="px-2.5 py-1 text-xs font-medium rounded-full bg-purple-500/20 text-purple-400 flex items-center gap-1">
-                                    <Award className="w-3 h-3" />
-                                    Internship
-                                </span>
-                            )}
-                        </div> */}
-
                         {/* Stats Overlay */}
                         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2 md:gap-3 pointer-events-none">
                             <div className="flex items-center gap-1 text-xs text-white/90">
@@ -125,7 +117,7 @@ export function CourseCard({ course }: CourseCardProps) {
                             {course.totalLessons && (
                                 <div className="flex items-center gap-1 text-xs text-white/90">
                                     <BookOpen className="w-3.5 h-3.5" />
-                                    <span>{course.totalLessons} lessons</span>
+                                    <span>{course.totalLessons} {t('lessons')}</span>
                                 </div>
                             )}
                             {course.students && (
@@ -194,7 +186,7 @@ export function CourseCard({ course }: CourseCardProps) {
                                     onClick={() => setIsExpanded(!isExpanded)}
                                     className="flex items-center justify-between w-full text-xs font-medium text-neutral-400 uppercase tracking-wider hover:text-white transition-colors"
                                 >
-                                    <span>What you'll learn</span>
+                                    <span>{t('whatYoullLearn')}</span>
                                     <ChevronDown className={cn(
                                         "w-4 h-4 transition-transform duration-300",
                                         isExpanded && "rotate-180"
@@ -222,7 +214,7 @@ export function CourseCard({ course }: CourseCardProps) {
                                                 ))}
                                                 {course.curriculum.length > 4 && (
                                                     <span className="text-xs text-text-secondary">
-                                                        +{course.curriculum.length - 4} more topics
+                                                        +{course.curriculum.length - 4} {t('moreTopics')}
                                                     </span>
                                                 )}
                                             </div>
@@ -239,7 +231,7 @@ export function CourseCard({ course }: CourseCardProps) {
                                 className="flex-1 btn-primary cursor-pointer"
                                 onClick={handleEnrollClick}
                             >
-                                Enroll Now
+                                {t('enroll')}
                             </Button>
                             <Button
                                 asChild
@@ -248,7 +240,7 @@ export function CourseCard({ course }: CourseCardProps) {
                                 className="bg-transparent cursor-pointer hover:bg-input/50! px-8"
                             >
                                 <Link href={`/courses/${course.id}`}>
-                                    Details
+                                    {t('details')}
                                 </Link>
                             </Button>
                         </div>
@@ -264,4 +256,6 @@ export function CourseCard({ course }: CourseCardProps) {
             />
         </>
     );
-}
+});
+
+CourseCard.displayName = 'CourseCard';

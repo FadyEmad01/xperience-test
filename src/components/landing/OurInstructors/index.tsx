@@ -620,7 +620,10 @@ import Container from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
 import { HeroVideoDialog } from '@/components/ui/hero-video-dialog';
 import { Button } from '@/components/ui/button';
+import { useTranslations } from "next-intl";
 
+// Keep the original instructors data for now - will add translations via helper functions
+// Optimized image URLs for better performance
 const instructors = [
     {
         id: 1,
@@ -638,7 +641,7 @@ const instructors = [
             rating: 4.9,
             reviews: 486,
             level: "Intermediate",
-            image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2070&auto=format&fit=crop",
+            image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=60&w=800&auto=format&fit=crop",
             previewUrl: "#",
             curriculum: [
                 "React Fundamentals & Hooks Deep Dive",
@@ -666,7 +669,7 @@ const instructors = [
             rating: 4.8,
             reviews: 324,
             level: "Intermediate",
-            image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?q=80&w=2074&auto=format&fit=crop",
+            image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?q=60&w=800&auto=format&fit=crop",
             previewUrl: "#",
             curriculum: [
                 "Node.js Core Concepts & Event Loop",
@@ -694,7 +697,7 @@ const instructors = [
             rating: 4.9,
             reviews: 567,
             level: "Beginner",
-            image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop",
+            image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=60&w=800&auto=format&fit=crop",
             previewUrl: "#",
             curriculum: [
                 "HTML, CSS & JavaScript Fundamentals",
@@ -722,7 +725,7 @@ const instructors = [
             rating: 4.7,
             reviews: 289,
             level: "Advanced",
-            image: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=2070&auto=format&fit=crop",
+            image: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=60&w=800&auto=format&fit=crop",
             previewUrl: "#",
             curriculum: [
                 "Docker & Containerization",
@@ -797,6 +800,7 @@ const glowVariants = {
 };
 
 export default function Instructors() {
+    const t = useTranslations("instructors");
     const [activeIndex, setActiveIndex] = useState(0);
     const sectionRef = useRef<HTMLElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
@@ -852,9 +856,9 @@ export default function Instructors() {
                         variants={headerVariants}
                         className="text-4xl md:text-6xl ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] text-balance"
                     >
-                        <span className="effect-font-hero effect-font-gradient effect-font-styling">Learn from</span>
+                        <span className="effect-font-hero effect-font-gradient effect-font-styling">{t("title")}</span>
                         <br />
-                        <span className="text-text-secondary">industry experts.</span>
+                        <span className="text-text-secondary">{t("subtitle")}</span>
                     </motion.h2>
                     <motion.p
                         variants={{
@@ -866,7 +870,7 @@ export default function Instructors() {
                         }}
                         className="text-text-secondary text-lg max-w-2xl text-balance"
                     >
-                        Our instructors are senior engineers from top tech companies, bringing real-world experience to every lesson.
+                        {t("description")}
                     </motion.p>
                 </motion.div>
 
@@ -975,8 +979,9 @@ interface InstructorCardProps {
     onClick: () => void;
 }
 
-function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) {
+const InstructorCard = React.memo(function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) {
     const { course } = instructor;
+    const t = useTranslations("instructors");
 
     return (
         <div
@@ -1011,6 +1016,8 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
                     <img
                         src={instructor.avatar}
                         alt={instructor.name}
+                        loading="lazy"
+                        decoding="async"
                         className={cn(
                             "size-12 rounded-full object-cover transition-all duration-300",
                             // isActive ? "ring-green-500/50" : "ring-neutral-800"
@@ -1053,9 +1060,9 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
                                 <div className="flex items-center gap-4 mt-3 text-xs text-text-secondary">
                                     <span className="flex items-center gap-1">
                                         <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-                                        {instructor.course.rating} rating
+                                        {course.rating} rating
                                     </span>
-                                    <span>+ {instructor.course.students.toLocaleString()} students</span>
+                                    <span>+ {course.students.toLocaleString()} students</span>
                                 </div>
                             </div>
 
@@ -1127,7 +1134,7 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
                                 {/* Curriculum */}
                                 <div className="space-y-2">
                                     <h5 className="text-xs font-medium text-neutral-400 uppercase tracking-wider">
-                                        What you'll learn
+                                        {t("whatYoullLearn")}
                                     </h5>
                                     <div className="grid grid-cols-1 gap-2">
                                         {course.curriculum.slice(0, 4).map((item, index) => (
@@ -1141,7 +1148,7 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
                                         ))}
                                         <div className="flex items-start gap-2 text-sm text-text-secondary">
                                             {/* <CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" /> */}
-                                            <span className="leading-relaxed">and more...</span>
+                                            <span className="leading-relaxed">{t("andMore")}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1149,10 +1156,10 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
                                 {/* CTA Buttons */}
                                 <div className="flex flex-col gap-2 pt-2">
                                     <Button size={'lg'} className="w-full btn-primary cursor-pointer">
-                                        Enroll Now
+                                        {t("enroll")}
                                     </Button>
                                     <Button size={'lg'} variant={'outline'} className="w-full bg-transparent cursor-pointer hover:bg-input/50!">
-                                        View Details
+                                        {t("viewDetails")}
                                     </Button>
                                     {/* <button className="py-3 px-6 rounded-xl border border-white/10 text-white font-medium hover:border-white/20 hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
                                         <Play className="w-4 h-4" />
@@ -1166,13 +1173,16 @@ function InstructorCard({ instructor, isActive, onClick }: InstructorCardProps) 
             </div>
         </div>
     );
-}
+});
+
+InstructorCard.displayName = 'InstructorCard';
 
 interface CourseDetailsProps {
     instructor: typeof instructors[0];
 }
 
-function CourseDetails({ instructor }: CourseDetailsProps) {
+const CourseDetails = React.memo(function CourseDetails({ instructor }: CourseDetailsProps) {
+    const t = useTranslations("instructors");
     const { course } = instructor;
 
     return (
@@ -1279,6 +1289,8 @@ function CourseDetails({ instructor }: CourseDetailsProps) {
                         <img
                             src={instructor.avatar}
                             alt={instructor.name}
+                            loading="lazy"
+                            decoding="async"
                             className="size-10 rounded-full object-cover"
                         />
                         <div className="flex-1 min-w-0">
@@ -1286,14 +1298,14 @@ function CourseDetails({ instructor }: CourseDetailsProps) {
                             <p className="text-xs text-text-secondary truncate">{instructor.role}</p>
                         </div>
                         <span className="px-2.5 py-1 text-xs rounded-full bg-green-500/20 text-green-400">
-                            Instructor
+                            {t("instructor")}
                         </span>
                     </div>
 
                     {/* Curriculum */}
                     <div className="space-y-3">
                         <h4 className="text-sm font-medium text-neutral-400 uppercase tracking-wider">
-                            What you'll learn
+                            {t("whatYoullLearn")}
                         </h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                             {course.curriculum.map((item, index) => (
@@ -1309,7 +1321,7 @@ function CourseDetails({ instructor }: CourseDetailsProps) {
                                 className="flex items-start gap-2.5 text-sm text-text-secondary"
                             >
                                 {/* <CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" /> */}
-                                <span className="leading-relaxed">and more...</span>
+                                <span className="leading-relaxed">{t("andMore")}</span>
                             </div>
                         </div>
                     </div>
@@ -1317,9 +1329,9 @@ function CourseDetails({ instructor }: CourseDetailsProps) {
                     {/* CTA */}
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                         <Button size={'lg'} className="flex-1 btn-primary cursor-pointer">
-                            Enroll Now
+                            {t("enroll")}
                         </Button>
-                        <Button size={'lg'} variant={'outline'} className="px-15 bg-transparent cursor-pointer hover:bg-input/50!">Veiw Details</Button>
+                        <Button size={'lg'} variant={'outline'} className="px-15 bg-transparent cursor-pointer hover:bg-input/50!">{t("viewDetails")}</Button>
                         {/* <button className="py-3 px-6 rounded-xl border border-white/10 text-white font-medium hover:border-white/20 hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
                             <Play className="w-4 h-4" />
                             Watch Preview
@@ -1329,4 +1341,6 @@ function CourseDetails({ instructor }: CourseDetailsProps) {
             </div>
         </motion.div>
     );
-}
+});
+
+CourseDetails.displayName = 'CourseDetails';

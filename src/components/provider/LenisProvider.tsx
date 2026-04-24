@@ -6,9 +6,11 @@ const LenisProvider = ({ children }: PropsWithChildren) => {
   return (
     <ReactLenis
       options={{
-        duration: 1.2,
-        easing: (t) => 1 - Math.pow(1 - t, 5),
+        duration: 0.8,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
         smoothWheel: true,
+        lerp: 0.08,
+        wheelMultiplier: 0.9,
       }}
       root={true}
     >
@@ -18,6 +20,3 @@ const LenisProvider = ({ children }: PropsWithChildren) => {
 };
 
 export default LenisProvider;
-
-
-

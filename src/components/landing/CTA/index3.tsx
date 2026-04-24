@@ -10,6 +10,7 @@ import {
     useAnimationFrame,
 } from "motion/react";
 import React, { useEffect, useRef, useState, useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 // --- DATA (unchanged) ---
 type CircleItem =
@@ -263,8 +264,9 @@ function Orbit({
     );
 }
 
-// --- CTAButton (unchanged) ---
+// --- CTAButton ---
 const CTAButton = React.memo(({ isInView }: { isInView: boolean }) => {
+    const t = useTranslations("cta3");
     const [isHovered, setIsHovered] = useState(false);
 
     return (
@@ -283,7 +285,7 @@ const CTAButton = React.memo(({ isInView }: { isInView: boolean }) => {
             onTouchStart={() => setIsHovered(true)}
             onTouchEnd={() => setIsHovered(false)}
         >
-            <Button className="btn-primary">Discover how</Button>
+            <Button className="btn-primary">{t("button")}</Button>
         </motion.a>
     );
 });
@@ -317,6 +319,7 @@ function Logo({ isInView }: { isInView: boolean }) {
 
 // --- MAIN HERO ---
 export default function Cta3() {
+    const t = useTranslations("cta3");
     const sectionRef = useRef<HTMLElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
 
@@ -398,8 +401,7 @@ export default function Cta3() {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                     transition={{ duration: 0.8, delay: 0.5 }}
                 >
-                    {/* Make it Stronger */}
-                    Want To Learn <br /> Moree.. ?!
+                    {t("title")} <br /> {t("title2")}
                 </motion.h5>
                 <motion.p
                     className="text-balance text-sm sm:text-[1rem] md:text-lg text-text-secondary mb-8 max-w-md"
@@ -407,7 +409,7 @@ export default function Cta3() {
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 0.8, delay: 0.65 }}
                 >
-                    Protect Works, Secure Catalogs, Identify AI
+                    {t("description")}
                 </motion.p>
 
                 <motion.div

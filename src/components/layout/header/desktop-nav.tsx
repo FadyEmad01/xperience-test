@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 
 export function DesktopNav() {
 	const t = useTranslations("navbar");
+	const tHeader = useTranslations("header");
 	return (
 		<NavigationMenu className="hidden md:flex isolate">
 			<NavigationMenuList>
@@ -35,12 +36,12 @@ export function DesktopNav() {
 						</div>
 						<div className="p-2">
 							<p className="text-muted-foreground text-sm">
-								Interested?{" "}
+								{tHeader("demo.text")}{" "}
 								<a
 									className="font-medium text-foreground hover:underline"
 									href="#"
 								>
-									Schedule a demo
+									{tHeader("demo.link")}
 								</a>
 							</p>
 						</div>

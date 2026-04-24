@@ -14,8 +14,10 @@ import LangSwitcher from "../LangSwitcher";
 import { HeaderProps } from "@/types/header";
 import Loading from "@/app/[locale]/loading";
 import { useIntro } from "@/components/context/ui-intro-provider";
+import { useTranslations } from "next-intl";
 
 export function Header({ session }: HeaderProps) {
+	const t = useTranslations("header");
 	const scrolled = useScroll(100);
 	const isMobile = useIsMobile();
 
@@ -92,14 +94,13 @@ export function Header({ session }: HeaderProps) {
 								<Link href="/">
 									{/* <Logo className="h-4" /> */}
 									{(hasLoaded || !shouldAnimate) && (
-										<motion.div
-											// layoutId={shouldAnimate ? "xperience-logo" : undefined}
-											layoutId="xperience-logo"
-											transition={{ type: 'spring', stiffness: 150, damping: 25 }}
-											className="will-change-transform" // 5. GPU Acceleration Hint
-										>
-											<LogoAnimation size="sm" />
-										</motion.div>
+								<motion.div
+										// layoutId={shouldAnimate ? "xperience-logo" : undefined}
+										layoutId="xperience-logo"
+										transition={{ type: 'spring', stiffness: 150, damping: 25 }}
+									>
+										<LogoAnimation size="sm" />
+									</motion.div>
 									)}
 								</Link>
 
@@ -113,28 +114,28 @@ export function Header({ session }: HeaderProps) {
 								<DesktopNav />
 							</motion.div>
 							<div className="flex items-center gap-2">
-								{user ? (
-									<>
-										<span className="text-sm text-muted-foreground">
-											Hi, {user.name ?? user.email}
-										</span>
-										<Button variant="outline">Dashboard</Button>
-									</>
-								) : (
-									<>
-										<motion.div
-											initial={INITIAL_STYLE}
-											animate={ANIMATE_STYLE}
-											transition={{ duration: 0.6, delay: headerAnimationStarted ? 0.1 : 0.2 }}
-											className="hidden md:flex"
-										>
-											<div className="hidden items-center gap-2 md:flex">
-												{/* <Button variant="outline">Sign In</Button> */}
-												<Button className="btn-primary">Get Started</Button>
-											</div>
-										</motion.div>
-									</>
-								)}
+							{user ? (
+								<>
+									<span className="text-sm text-muted-foreground">
+										{t("hi")} {user.name ?? user.email}
+									</span>
+									<Button variant="outline">{t("dashboard")}</Button>
+								</>
+							) : (
+								<>
+									<motion.div
+										initial={INITIAL_STYLE}
+										animate={ANIMATE_STYLE}
+										transition={{ duration: 0.6, delay: headerAnimationStarted ? 0.1 : 0.2 }}
+										className="hidden md:flex"
+									>
+										<div className="hidden items-center gap-2 md:flex">
+											{/* <Button variant="outline">Sign In</Button> */}
+											<Button className="btn-primary">{t("getStarted")}</Button>
+										</div>
+									</motion.div>
+								</>
+							)}
 
 
 								<motion.div
@@ -176,16 +177,15 @@ export function Header({ session }: HeaderProps) {
 							exit={{ opacity: 0 }} // Fade the background out
 							transition={{ duration: 0.5 }}
 						>
-							<motion.div
-								layoutId="xperience-logo"
-								transition={{ type: 'spring', stiffness: 150, damping: 25 }}
-								className="will-change-transform"
-							>
-								<LogoAnimation
-									size={isMobile ? 'lg' : 'xl'}
-									draw={true}
-								/>
-							</motion.div>
+						<motion.div
+							layoutId="xperience-logo"
+							transition={{ type: 'spring', stiffness: 150, damping: 25 }}
+						>
+							<LogoAnimation
+								size={isMobile ? 'lg' : 'xl'}
+								draw={true}
+							/>
+						</motion.div>
 						</motion.div>
 					)}
 				</AnimatePresence>

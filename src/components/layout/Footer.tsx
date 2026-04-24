@@ -10,53 +10,12 @@ import {
     Youtube,
 } from "lucide-react";
 import { Button } from "../ui/button";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
-    const company = [
-        {
-            title: "About Us",
-            href: "#",
-        },
-        {
-            title: "Careers",
-            href: "#",
-        },
-        {
-            title: "Brand assets",
-            href: "#",
-        },
-        {
-            title: "Privacy Policy",
-            href: "#",
-        },
-        {
-            title: "Terms of Service",
-            href: "#",
-        },
-    ];
-
-    const resources = [
-        {
-            title: "Blog",
-            href: "#",
-        },
-        {
-            title: "Help Center",
-            href: "#",
-        },
-        {
-            title: "Contact Support",
-            href: "#",
-        },
-        {
-            title: "Community",
-            href: "#",
-        },
-        {
-            title: "Security",
-            href: "#",
-        },
-    ];
+    const t = useTranslations("footer");
+    const companyKeys = ["aboutUs", "careers", "brandAssets", "privacyPolicy", "termsOfService"];
+    const resourceKeys = ["blog", "helpCenter", "contactSupport", "community", "security"];
 
     const socialLinks = [
         {
@@ -280,7 +239,7 @@ export default function Footer() {
                                         className="h-10 w-full" />
                                 </a>
                                 <p className="max-w-sm text-balance font-mono text-muted-foreground text-sm">
-                                    A comprehensive financial technology platform.
+                                    {t("description")}
                                 </p>
                                 <div className="flex gap-2">
                                     {socialLinks.map((item, index) => (
@@ -297,29 +256,29 @@ export default function Footer() {
                                 </div>
                             </div>
                             <div className="col-span-3 w-full md:col-span-1">
-                                <span className="text-muted-foreground text-xs">Resources</span>
+                                <span className="text-muted-foreground text-xs">{t("resources")}</span>
                                 <div className="mt-2 flex flex-col gap-2">
-                                    {resources.map(({ href, title }) => (
+                                    {resourceKeys.map((key) => (
                                         <a
                                             className="w-max text-sm hover:underline"
-                                            href={href}
-                                            key={title}
+                                            href="#"
+                                            key={key}
                                         >
-                                            {title}
+                                            {t(`links.${key}`)}
                                         </a>
                                     ))}
                                 </div>
                             </div>
                             <div className="col-span-3 w-full md:col-span-1">
-                                <span className="text-muted-foreground text-xs">Company</span>
+                                <span className="text-muted-foreground text-xs">{t("company")}</span>
                                 <div className="mt-2 flex flex-col gap-2">
-                                    {company.map(({ href, title }) => (
+                                    {companyKeys.map((key) => (
                                         <a
                                             className="w-max text-sm hover:underline"
-                                            href={href}
-                                            key={title}
+                                            href="#"
+                                            key={key}
                                         >
-                                            {title}
+                                            {t(`links.${key}`)}
                                         </a>
                                     ))}
                                 </div>
@@ -375,7 +334,7 @@ export default function Footer() {
                             {/* Simple Copyright */}
                             <div className="flex justify-center items-center z-30 w-full">
                                 <div className="text-sm text-text-secondary  z-30">
-                                    © {new Date().getFullYear()} <span className="text-foreground">xperience</span>. All rights reserved.
+                                    © {new Date().getFullYear()} <span className="text-foreground">xperience</span>. {t("copyright")}
                                 </div>
                             </div>
 

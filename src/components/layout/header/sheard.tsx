@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { ElementType } from "react";
 
 export type LinkItemType = {
@@ -20,7 +21,7 @@ export function LinkItem({
 }: React.ComponentProps<"a"> & LinkItemType) {
 	const t = useTranslations();
 	return (
-		<a
+		<Link
 			className={cn("flex gap-x-2 rounded-md p-2 hover:bg-accent", className)}
 			href={href}
 			{...props}
@@ -36,6 +37,6 @@ export function LinkItem({
 					</span>
 				)}
 			</div>
-		</a>
+		</Link>
 	);
 }

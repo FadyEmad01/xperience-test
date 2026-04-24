@@ -94,5 +94,252 @@
     "heroCourses": {
     "title": "Our training <br></br> course",
     "description": "We offer you a practical learning experience with experienced trainers, and up-to-date programming courses that prepare you for the job market."
+  },
+  "about": {
+    "title": "Master modern",
+    "subtitle": "software engineering.",
+    "resumeAutoplay": "Resume autoplay",
+    "features": {
+      "zeroToHero": {
+        "title": "Zero-to-Hero Curriculum",
+        "description": "Our roadmap takes you from console.log to deploying scalable microservices. No fluff, just production-grade engineering practices."
+      },
+      "aiPair": {
+        "title": "AI-Pair Programming",
+        "description": "Code inside our intelligent IDE that acts as a senior engineer, reviewing your PRs and suggesting refactors in real-time."
+      },
+      "realWorld": {
+        "title": "Real-World Projects",
+        "description": "Build e-commerce backends, real-time chat apps, and SaaS dashboards. Gain the confidence to ship software that people actually use."
+      },
+      "certification": {
+        "title": "Verified Certification",
+        "description": "Pass our capstone exams to earn certificates that employers trust. Direct integrations with LinkedIn and GitHub."
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Discover quick and comprehensive answers to common questions about our platform, services, and features.",
+    "contact": "Can't find what you're looking for? Contact our",
+    "supportLink": "customer support team",
+    "items": {
+      "shipping": {
+        "question": "How long does shipping take?",
+        "answer": "Standard shipping takes 3-5 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery."
+      },
+      "payment": {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. For enterprise customers, we also offer invoicing options."
+      },
+      "cancel": {
+        "question": "Can I change or cancel my order?",
+        "answer": "You can modify or cancel your order within 1 hour of placing it. After this window, please contact our customer support team who will assist you with any changes."
+      },
+      "international": {
+        "question": "Do you ship internationally?",
+        "answer": "Yes, we ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country's import regulations."
+      },
+      "returns": {
+        "question": "What is your return policy?",
+        "answer": "We offer a 30-day return policy for most items. Products must be in original condition with tags attached. Some specialty items may have different return terms, which will be noted on the product page."
+      }
+    }
+  },
+  "cta": {
+    "askMeAnything": "Ask Me Anything",
+    "schedule": "Every Thursday at 10:00 AM ET (16:00 CET) connect with a Product Expert to discover the Forge and get all your questions answered.",
+    "reserveSeat": "Reserve my seat",
+    "event": {
+      "by": "By",
+      "thisThursday": "This Thursday",
+      "about": "About Event",
+      "on": "on"
+    }
+  },
+  "cta3": {
+    "title": "Want To Learn",
+    "title2": "More..?!",
+    "description": "Start your journey with our comprehensive courses and expert instructors. Build real-world skills today.",
+    "button": "Discover how"
+  },
+  "instructors": {
+    "title": "Learn from",
+    "subtitle": "industry experts.",
+    "description": "Our instructors are senior engineers from top tech companies, bringing real-world experience to every lesson.",
+    "instructor": "Instructor",
+    "enroll": "Enroll Now",
+    "viewDetails": "View Details",
+    "whatYoullLearn": "What you'll learn",
+    "andMore": "and more...",
+    "list": {
+      "ahmed": {
+        "name": "Ahmed Hassan",
+        "role": "Senior Frontend Engineer",
+        "bio": "10+ years building scalable web applications at Google and Meta.",
+        "track": "Frontend Development",
+        "course": {
+          "title": "Complete React & Next.js Mastery",
+          "description": "Master modern React patterns, Server Components, and build production-ready applications with Next.js 14. This comprehensive course takes you from intermediate to advanced level.",
+          "curriculum": [
+            "React Fundamentals & Hooks Deep Dive",
+            "State Management with Zustand & Redux",
+            "Next.js App Router & Server Actions",
+            "Authentication & Authorization",
+            "Database Integration with Prisma",
+            "Deployment & Performance Optimization"
+          ]
+        }
+      },
+      "sarah": {
+        "name": "Sarah Mitchell",
+        "role": "Backend Architect",
+        "bio": "Former Amazon engineer specializing in distributed systems.",
+        "track": "Backend Development",
+        "course": {
+          "title": "Node.js & Express Masterclass",
+          "description": "Build scalable REST APIs and microservices with Node.js, Express, and modern backend practices. Learn industry-standard patterns used by top companies.",
+          "curriculum": [
+            "Node.js Core Concepts & Event Loop",
+            "Express.js & RESTful API Design",
+            "MongoDB & PostgreSQL Integration",
+            "Authentication with JWT & OAuth",
+            "Microservices Architecture",
+            "Testing & CI/CD Pipelines"
+          ]
+        }
+      },
+      "mohamed": {
+        "name": "Mohamed Ali",
+        "role": "Full Stack Developer",
+        "bio": "Built and scaled 3 successful startups from zero to millions of users.",
+        "track": "Full Stack",
+        "course": {
+          "title": "Full Stack Development Bootcamp",
+          "description": "From zero to full-stack hero. Learn to build complete web applications from frontend to backend. Perfect for beginners who want to become job-ready developers.",
+          "curriculum": [
+            "HTML, CSS & JavaScript Fundamentals",
+            "React & Component Architecture",
+            "Node.js & Database Design",
+            "API Development & Integration",
+            "DevOps & Cloud Deployment",
+            "Capstone Project: SaaS Application"
+          ]
+        }
+      },
+      "lina": {
+        "name": "Lina Khaled",
+        "role": "DevOps Engineer",
+        "bio": "Leading infrastructure teams at Netflix for 5+ years.",
+        "track": "DevOps & Cloud",
+        "course": {
+          "title": "DevOps & Cloud Engineering",
+          "description": "Master Docker, Kubernetes, AWS, and modern DevOps practices for scalable infrastructure. Deploy applications like a senior DevOps engineer.",
+          "curriculum": [
+            "Docker & Containerization",
+            "Kubernetes Orchestration",
+            "AWS Core Services",
+            "Infrastructure as Code (Terraform)",
+            "CI/CD with GitHub Actions",
+            "Monitoring & Logging"
+          ]
+        }
+      }
+    }
+  },
+  "footer": {
+    "description": "A comprehensive learning platform for modern software development.",
+    "resources": "Resources",
+    "company": "Company",
+    "copyright": "All rights reserved.",
+    "links": {
+      "aboutUs": "About Us",
+      "careers": "Careers",
+      "brandAssets": "Brand assets",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Terms of Service",
+      "blog": "Blog",
+      "helpCenter": "Help Center",
+      "contactSupport": "Contact Support",
+      "community": "Community",
+      "security": "Security"
+    }
+  },
+  "courseCard": {
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "lessons": "lessons",
+    "whatYoullLearn": "What you'll learn",
+    "moreTopics": "more topics",
+    "enroll": "Enroll Now",
+    "details": "Details"
+  },
+  "header": {
+    "getStarted": "Get Started",
+    "dashboard": "Dashboard",
+    "hi": "Hi,",
+    "demo": {
+      "text": "Interested?",
+      "link": "Schedule a demo"
+    }
+  },
+  "courseDetail": {
+    "hero": {
+      "backToCourses": "Back to Courses",
+      "categoryBadge": "Category",
+      "levelBadge": "Level",
+      "ratingLabel": "reviews",
+      "studentsLabel": "students",
+      "createdBy": "Created by"
+    },
+    "sidebar": {
+      "originalPrice": "Original Price",
+      "discount": "Save {amount}%",
+      "enrollButton": "Enroll Now",
+      "includes": "This course includes",
+      "featureHours": "{hours} hours on-demand video",
+      "featureLessons": "{count} Lessons",
+      "featureCertificate": "Certificate of completion",
+      "featureLifetime": "Full lifetime access",
+      "featureInternship": "Internship opportunity"
+    },
+    "learn": {
+      "title": "What you'll learn"
+    },
+    "content": {
+      "title": "Course Content",
+      "modulesCount": "{count} modules",
+      "lessonsCount": "{count} lessons",
+      "duration": "{hours} hours total",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "preview": "Preview"
+    },
+    "requirements": {
+      "title": "Requirements",
+      "targetAudience": "Who this course is for"
+    },
+    "instructor": {
+      "title": "Your Instructor",
+      "rating": "Rating",
+      "students": "Students",
+      "courses": "Courses"
+    },
+    "reviews": {
+      "title": "Student Reviews",
+      "count": "{count} reviews",
+      "helpful": "Helpful",
+      "writeReview": "Write a review"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions"
+    },
+    "related": {
+      "title": "Related Courses",
+      "viewAll": "View all courses"
+    }
   }
 }

@@ -1,0 +1,10 @@
+export { default as CourseHero } from "./CourseHero";
+export { default as CourseSidebar } from "./CourseSidebar";
+export { default as CourseContent } from "./CourseContent";
+export { default as CourseLearn } from "./CourseLearn";
+export { default as CourseRequirements } from "./CourseRequirements";
+export { default as InstructorCard } from "./InstructorCard";
+export { default as CourseReviews } from "./CourseReviews";
+export { default as CourseFAQ } from "./CourseFAQ";
+export { default as RelatedCourses } from "./RelatedCourses";
+export { default as CourseVideoDialog } from "./CourseVideoDialog";

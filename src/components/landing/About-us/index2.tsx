@@ -5,35 +5,33 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Code, Layout, GitBranch, Terminal } from 'lucide-react';
 import Container from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const features = [
+// Optimized image URLs with smaller sizes for better performance
+const featuresData = [
     {
         id: 0,
-        title: "Zero-to-Hero Curriculum",
-        description: "Our roadmap takes you from console.log to deploying scalable microservices. No fluff, just production-grade engineering practices.",
+        key: "zeroToHero",
         icon: <Terminal className="w-5 h-5" />,
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=60&w=800&auto=format&fit=crop",
     },
     {
         id: 1,
-        title: "AI-Pair Programming",
-        description: "Code inside our intelligent IDE that acts as a senior engineer, reviewing your PRs and suggesting refactors in real-time.",
+        key: "aiPair",
         icon: <Code className="w-5 h-5" />,
-        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=60&w=800&auto=format&fit=crop",
     },
     {
         id: 2,
-        title: "Real-World Projects",
-        description: "Build e-commerce backends, real-time chat apps, and SaaS dashboards. Gain the confidence to ship software that people actually use.",
+        key: "realWorld",
         icon: <Layout className="w-5 h-5" />,
-        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=60&w=800&auto=format&fit=crop",
     },
     {
         id: 3,
-        title: "Verified Certification",
-        description: "Pass our capstone exams to earn certificates that employers trust. Direct integrations with LinkedIn and GitHub.",
+        key: "certification",
         icon: <GitBranch className="w-5 h-5" />,
-        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=60&w=800&auto=format&fit=crop",
     },
 ];
 
@@ -56,6 +54,7 @@ const imageVariants = {
 };
 
 export default function AboutUs() {
+    const t = useTranslations("about");
     const [activeTab, setActiveTab] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     const [isInView, setIsInView] = useState(false);
@@ -64,7 +63,7 @@ export default function AboutUs() {
 
     const handleNext = useCallback(() => {
         setDirection(1);
-        setActiveTab((prev) => (prev + 1) % features.length);
+        setActiveTab((prev) => (prev + 1) % featuresData.length);
     }, []);
 
     const handleChange = (nextIndex: number) => {
@@ -73,24 +72,31 @@ export default function AboutUs() {
     };
 
     // Intersection Observer to detect when section is in view
+    const observerRef = useRef<IntersectionObserver | null>(null);
+
     useEffect(() => {
         const section = sectionRef.current;
         if (!section) return;
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                setIsInView(entry.isIntersecting);
-            },
-            {
-                threshold: 0.3,
-                rootMargin: '-50px 0px',
-            }
-        );
+        // Only create observer if not already exists
+        if (!observerRef.current) {
+            observerRef.current = new IntersectionObserver(
+                ([entry]) => {
+                    setIsInView(entry.isIntersecting);
+                },
+                {
+                    threshold: 0.3,
+                    rootMargin: '-50px 0px',
+                }
+            );
+        }
 
-        observer.observe(section);
+        observerRef.current.observe(section);
 
         return () => {
-            observer.unobserve(section);
+            if (observerRef.current) {
+                observerRef.current.unobserve(section);
+            }
         };
     }, []);
 
@@ -110,15 +116,15 @@ export default function AboutUs() {
                 {/* Header */}
                 <div className="mb-8 md:mb-12 space-y-4">
                     <h2 className="text-4xl md:text-6xl ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] text-balance ">
-                        <span className='effect-font-hero effect-font-gradient effect-font-styling'>Master modern</span> <br />
-                        <span className="text-neutral-500">software engineering.</span>
+                        <span className='effect-font-hero effect-font-gradient effect-font-styling'>{t("title")}</span> <br />
+                        <span className="text-neutral-500">{t("subtitle")}</span>
                     </h2>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
                     {/* Left: Accordion List */}
                     <div className="lg:col-span-6 space-y-4">
-                        {features.map((feature, index) => (
+                        {featuresData.map((feature, index) => (
                             <AccordionItem
                                 key={feature.id}
                                 feature={feature}
@@ -142,7 +148,7 @@ export default function AboutUs() {
                                 className="mt-4 px-4 py-2 text-sm text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
                             >
                                 <span className="w-2 h-2 bg-white/50 rounded-full animate-pulse" />
-                                Resume autoplay
+                                {t("resumeAutoplay")}
                             </motion.button>
                         )}
                     </div>
@@ -158,7 +164,7 @@ export default function AboutUs() {
 }
 
 interface AccordionItemProps {
-    feature: typeof features[0];
+    feature: typeof featuresData[0];
     isActive: boolean;
     isAnimating: boolean;
     onClick: () => void;
@@ -279,6 +285,7 @@ interface AccordionItemProps {
 // }
 
 function AccordionItem({ feature, isActive, onClick, progressDuration, isAnimating }: AccordionItemProps) {
+    const t = useTranslations("about");
     const [progressKey, setProgressKey] = useState(0);
 
     // Reset progress animation when item becomes active and is animating
@@ -353,7 +360,7 @@ function AccordionItem({ feature, isActive, onClick, progressDuration, isAnimati
                         "text-base font-medium transition-colors",
                         isActive ? "text-white" : "text-neutral-500"
                     )}>
-                        {feature.title}
+                        {t(`features.${feature.key}.title`)}
                     </h3>
                 </div>
             </div>
@@ -369,7 +376,7 @@ function AccordionItem({ feature, isActive, onClick, progressDuration, isAnimati
                     >
                         <div className="pb-5 relative z-10">
                             <p className="text-base text-text-secondary">
-                                {feature.description}
+                                {t(`features.${feature.key}.description`)}
                             </p>
 
                             {/* Mobile Image (Visible only inside accordion) */}
@@ -424,7 +431,9 @@ const ImageSwitcher = ({ activeIndex, direction }: { activeIndex: number; direct
                     className="absolute inset-0 flex items-center justify-center"
                 >
                     <motion.img
-                        src={features[activeIndex].image}
+                        src={featuresData[activeIndex].image}
+                        loading="lazy"
+                        decoding="async"
                         initial={{ scale: 1.1, filter: 'blur(10px)' }}
                         animate={{ scale: 1, filter: 'blur(0px)' }}
                         exit={{ scale: 0.95, filter: 'blur(10px)' }}

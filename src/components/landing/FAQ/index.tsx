@@ -9,39 +9,21 @@ import {
 } from "motion/react";
 import Link from 'next/link'
 import { useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
+
+const faqKeys = [
+    { id: 'item-1', key: 'shipping' },
+    { id: 'item-2', key: 'payment' },
+    { id: 'item-3', key: 'cancel' },
+    { id: 'item-4', key: 'international' },
+    { id: 'item-5', key: 'returns' },
+];
 
 export default function FAQs() {
+    const t = useTranslations("faq");
     const sectionRef = useRef<HTMLElement>(null);
-    const isInView = useInView(sectionRef, { once: false, amount: 0.2 });
+    const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const [openItem, setOpenItem] = useState<string>("");
-
-    const faqItems = [
-        {
-            id: 'item-1',
-            question: 'How long does shipping take?',
-            answer: 'Standard shipping takes 3-5 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery.',
-        },
-        {
-            id: 'item-2',
-            question: 'What payment methods do you accept?',
-            answer: 'We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. For enterprise customers, we also offer invoicing options.',
-        },
-        {
-            id: 'item-3',
-            question: 'Can I change or cancel my order?',
-            answer: 'You can modify or cancel your order within 1 hour of placing it. After this window, please contact our customer support team who will assist you with any changes.',
-        },
-        {
-            id: 'item-4',
-            question: 'Do you ship internationally?',
-            answer: "Yes, we ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country's import regulations.",
-        },
-        {
-            id: 'item-5',
-            question: 'What is your return policy?',
-            answer: 'We offer a 30-day return policy for most items. Products must be in original condition with tags attached. Some specialty items may have different return terms, which will be noted on the product page.',
-        },
-    ]
 
     // Container variants for stagger effect
     const containerVariants = {
@@ -132,7 +114,7 @@ export default function FAQs() {
                         variants={headerVariants}
                         className="text-4xl md:text-6xl ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] mb-3 text-balance effect-font-hero effect-font-gradient effect-font-styling"
                     >
-                        Frequently Asked Questions
+                        {t("title")}
                     </motion.h2>
                     <motion.p
                         variants={{
@@ -148,7 +130,7 @@ export default function FAQs() {
                         }}
                         className="text-text-secondary mt-4 text-balance"
                     >
-                        Discover quick and comprehensive answers to common questions about our platform, services, and features.
+                        {t("subtitle")}
                     </motion.p>
                 </motion.div>
 
@@ -166,7 +148,7 @@ export default function FAQs() {
                             onValueChange={(value) => setOpenItem(value)}
                             className="w-full space-y-3 border-none"
                         >
-                            {faqItems.map((item, index) => (
+                            {faqKeys.map((item, index) => (
                                 <motion.div
                                     key={item.id}
                                     variants={itemVariants}
@@ -201,11 +183,11 @@ export default function FAQs() {
 
                                         <AccordionTrigger className="cursor-pointer items-center py-5 hover:no-underline relative z-10">
                                             <div className="flex items-center gap-3">
-                                                <span className="text-base">{item.question}</span>
+                                                <span className="text-base">{t(`items.${item.key}.question`)}</span>
                                             </div>
                                         </AccordionTrigger>
                                         <AccordionContent className="pb-5 relative z-10">
-                                            <p className="text-base text-text-secondary">{item.answer}</p>
+                                            <p className="text-base text-text-secondary">{t(`items.${item.key}.answer`)}</p>
                                         </AccordionContent>
                                     </AccordionItem>
                                 </motion.div>
@@ -232,12 +214,12 @@ export default function FAQs() {
                         }}
                         className="text-text-secondary mt-6 px-8"
                     >
-                        Can't find what you're looking for? Contact our{' '}
+                        {t("contact")}{' '}
                         <Link
                             href="#"
                             className="text-primary font-medium hover:underline ltr:leading-[1.1] ltr:sm:leading-[1.05] leading-tight tracking-[-0.005em] md:tracking-[-0.01em] mb-3 text-balance effect-font-hero effect-font-gradient effect-font-styling"
                         >
-                            customer support team
+                            {t("supportLink")}
                         </Link>
                     </motion.p>
                 </div>
